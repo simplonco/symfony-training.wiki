@@ -45,7 +45,7 @@ Appuyez directement sur "entrée". La commande comprendra que vous ne voulez plu
 À la fin, la commande vous affiche que tout s'est bien passé et qu'elle a tout créé dans le répertoire de _Entity_ de votre bundle. Dans notre cas elle a créé le fichier `SimplonReunion/PlaygroundBundle/Entity/Contact.php`
 
 En regardant ce fichier on voit :
-```
+```php
 //SimplonReunion/PlaygroundBundle/Entity/Contact.php
 
 namespace SimplonReunion\PlaygroundBundle\Entity;
@@ -291,7 +291,7 @@ Une fois la commande effectuée avec le paramètre `--force` Vous pouvez le vér
 On a notre entité de créée ainsi que la table correspondante. Il est maintenant temps de voir si tout cela fonctionne et d'insérer un _contact_ en base en passant par un controller.
 
 Je vais le mettre dans le controller par défaut de mon bundle _DefaultController_ :
-```
+```php
 namespace SimplonReunion\PlaygroundBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -352,7 +352,7 @@ Pour créer ce fichier vous avez aussi une ligne de commande ! Celle-ci prends e
 > Rappelez-vous, dans ce cas ci, le bundle s'appelle SimplonReunionPlaygroundBundle et l'entité Contact
 
 Cette commande a créé un fichier qui se trouve à _SimplonReunion/PlaygroundBundle/Form/ContactType.php_. Comme toujours on est curieux et on regarde ce qu'il y a à l'intérieur de ce fichier :
-```
+```php
 //src/SimplonReunion/PlaygroundBundle/Form/ContactType.php
 namespace SimplonReunion\PlaygroundBundle\Form;
 
@@ -393,7 +393,7 @@ Ce qu'il faut remarquer ici c'est la fonction `buildForm`. C'est à partir de ce
 ##Insérer un contact en base par le formulaire
 
 Le formulaire est presque près, il faut le créer explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action `insertAction`:
-```
+```php
 namespace SimplonReunion\PlaygroundBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -432,7 +432,7 @@ class DefaultController extends Controller
 }
 ```
 À présent on s'intéresse à la vue. En utilisant [Twig](https://github.com/simplonco/php-workshop-twig/) nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue _base.html.twig_ (elle se trouve dans _app/Resources/views_) fourni par Symfony.On place le code du formulaire dans le block body. Et enfin on génère les balises HTML du formulaire.
-```
+```twig
 {% extends 'base.html.twig' %}
 
 {% block body %}
