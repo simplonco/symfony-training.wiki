@@ -431,7 +431,7 @@ class DefaultController extends Controller
     }
 }
 ```
-À présent on s'intéresse à la vue. En utilisant Twig nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue _base.html.twig_ (elle se trouve dans _app/Resources/views_) fourni par Symfony.On place le code du formulaire dans le block body. Et enfin on génère les balises HTML du formulaire.
+À présent on s'intéresse à la vue. En utilisant [Twig](https://github.com/simplonco/php-workshop-twig/) nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue _base.html.twig_ (elle se trouve dans _app/Resources/views_) fourni par Symfony.On place le code du formulaire dans le block body. Et enfin on génère les balises HTML du formulaire.
 ```
 {% extends 'base.html.twig' %}
 
